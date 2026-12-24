@@ -31,4 +31,9 @@ public abstract class MPOATVConstructingVertexConsumerMixin_SodiumImpl implement
             ptr += stride;
         }
     }
+
+    // Sodium renamed push to sodium$push in 0.8.14. This fixes it without breaking support for old Sodiums.
+    public void sodium$push(MemoryStack memoryStack, long ptr, int count, VertexFormat format) {
+        this.push(memoryStack, ptr, count, format);
+    }
 }
