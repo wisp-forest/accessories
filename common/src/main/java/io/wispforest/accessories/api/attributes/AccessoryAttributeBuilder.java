@@ -200,7 +200,14 @@ public final class AccessoryAttributeBuilder {
     }
 
     public AccessoryAttributeBuilder addFrom(AccessoryAttributeBuilder builder) {
-        builder.exclusiveAttributes.forEach(this.exclusiveAttributes::putIfAbsent);
+        if (builder == this) return this;
+
+        builder.exclusiveAttributes.forEach((attribute, modifiers) -> {
+            if (modifiers.isEmpty()) return;
+
+            var innerMap = this.exclusiveAttributes.computeIfAbsent(attribute, attributeHolder -> new HashMap<>());
+            modifiers.forEach(innerMap::putIfAbsent);
+        });
         this.stackedAttributes.putAll(builder.stackedAttributes);
 
         return this;
